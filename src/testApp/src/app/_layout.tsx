@@ -1,6 +1,4 @@
-import * as Location from 'expo-location';
-import { Stack } from "expo-router";
-import { useEffect, useState } from "react";
+import { Stack, router } from "expo-router";
 
 export default function RootLayout() {
   return (<Stack>

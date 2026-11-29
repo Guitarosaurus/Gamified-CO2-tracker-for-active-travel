@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Home Screen</Text>
+      <Text style={styles.text}>Home Screen, this is where the user will land</Text>
       <Link href="/about" style={styles.button}>
         Go to About screen
       </Link>

@@ -54,7 +54,8 @@
           "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to access your location.",
           "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to access your location."
         }
-      ]
+      ],
+      "@react-native-vector-icons/ionicons"
     ],
     "experiments": {
       "typedRoutes": true,
