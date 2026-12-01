@@ -1,20 +1,19 @@
 import Ionicons from "@react-native-vector-icons/ionicons/static";
-import { Tabs, useRouter } from 'expo-router';
+import { Tabs } from 'expo-router';
 import { PlatformPressable } from "expo-router/build/react-navigation";
-import { Pressable, Text } from "react-native";
 import { StyleSheet } from "react-native";
 
 export default function TabLayout(){
-    const router = useRouter();
+    //const router = useRouter();
 
     return (
         <>
-            <Pressable 
+            {/* <Pressable 
                 style={styles.topButton}
                 onPress={() => router.navigate("/[profile]")}
             >
                 <Text>Profile</Text>
-            </Pressable>
+            </Pressable> */}
             <Tabs screenOptions={{
                 tabBarActiveTintColor: '#ffd33d',
                 headerStyle: {
@@ -34,10 +33,16 @@ export default function TabLayout(){
                         <Ionicons name={focused ? 'home-sharp': 'home-outline'} color={color} size={24} />
                     ),
                 }} />
-                <Tabs.Screen name="about" options={{ 
-                    title: 'About',
+                <Tabs.Screen name="stats" options={{ 
+                    title: 'Stats',
                     tabBarIcon: ({ color, focused }) => (
                         <Ionicons name={focused ? 'information-circle': 'information-circle-outline'} color={color} size={24} />
+                    ),
+                }} />
+                <Tabs.Screen name="addRoute" options={{
+                    title: 'Add a route',
+                    tabBarIcon: ({color, focused}) => (
+                        <Ionicons name={focused ? 'add-circle' : 'add-circle-outline'} color={color} size={24} />
                     ),
                 }} />
                 <Tabs.Screen name="maps" options={{ 
