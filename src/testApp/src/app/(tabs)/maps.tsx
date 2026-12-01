@@ -2,12 +2,14 @@ import { GoogleMaps } from 'expo-maps';
 import { Platform, StyleSheet, Text } from "react-native";
 import { useEffect, useState } from 'react';
 import * as Location from 'expo-location';
+import Ionicons from '@react-native-vector-icons/ionicons/static';
+import { Image, ImageRef, useImage } from 'expo-image';
 
 export default function MapScreen(){
   
   const [location, setLocation] = useState<Location.LocationObject | null>(null);
   const [errMsg, setErrMsg] = useState<string | null>(null);
-    
+   const icon = useImage(require('../../../assets/images/ellipse.svg'), {maxWidth: 48, maxHeight: 48});
 
   useEffect(() => {
     async function getCurrentLocation() {
@@ -15,28 +17,31 @@ export default function MapScreen(){
       if(servicesEnabled) {
         let {status} = await Location.requestForegroundPermissionsAsync();
         if (status !== 'granted'){  // !== checks both type and value instead of just value
-          setErrMsg('Permission to access location was denied');
+          console.log('Permission to access location was denied');
           return <Text>{"ForegroundPermissionsFailed.."}</Text>;
-        }
+        } // call enableNetworkProviderAsync()?
       } else {
         console.error("Location services not enabled");
-        setErrMsg('Location services are not enabled');
+        console.log('Location services are not enabled');
         return <Text>{"LocationServicesNotEnabled.."}</Text>;
       }
   
-      <Text>{"Now Checking for location"}</Text>
+      console.log("Now Checking for location")
       let location = await Location.getCurrentPositionAsync(
         {accuracy: Location.Accuracy.Low,
           mayShowUserSettingsDialog: true
         }
       );
+
       setLocation(location);
-      console.log(location.coords.latitude);
-      console.log(location.coords.longitude);
     }
   
     getCurrentLocation();
   }, []);
+
+  console.log("Showing location not within useEffect");
+  console.log(location?.coords.latitude);
+  console.log(location?.coords.longitude);
   
   let text = 'Waiting...'
   if(errMsg){
@@ -46,7 +51,7 @@ export default function MapScreen(){
   }
 
   if (!location) {
-    return <Text>{"Rendering the map..."}</Text>
+    return <Text>{errMsg}</Text>
   }
 
   let latitude = location?.coords.latitude
@@ -57,8 +62,13 @@ export default function MapScreen(){
       latitude: latitude,
       longitude: longitude,
     },
-    zoom: 12,
-  }}/> // userLocation={}/>
+    zoom: 15,
+  }} markers={
+    [{
+      coordinates: {latitude: latitude, longitude: longitude},
+      icon: icon ?? undefined,
+    }]
+  }/> // userLocation={}/>
   else {
     return <text>The map cannot be loaded for this platform</text>
   }
