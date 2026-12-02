@@ -9,7 +9,7 @@ export default function MapScreen(){
   
   const [location, setLocation] = useState<Location.LocationObject | null>(null);
   const [errMsg, setErrMsg] = useState<string | null>(null);
-   const icon = useImage(require('../../../assets/images/ellipse.svg'), {maxWidth: 48, maxHeight: 48});
+  const icon = useImage(require('../../../assets/images/ellipse.svg'), {maxWidth: 48, maxHeight: 48});
 
   useEffect(() => {
     async function getCurrentLocation() {
