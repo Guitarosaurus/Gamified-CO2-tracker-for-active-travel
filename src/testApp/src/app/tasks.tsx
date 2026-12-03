@@ -12,22 +12,40 @@ const requestPermissions = async() => {
     if (status !== 'granted'){
         return;
     }
-    const { status: backgroundStatus } = await Location.getBackgroundPermissionsAsync();
+    const { status: backgroundStatus } = await Location.requestBackgroundPermissionsAsync();
     if (backgroundStatus !== 'granted'){
         return;
     }
     await Location.startLocationUpdatesAsync(LOCATION_TASK_NAME, {
-        accuracy: Location.Accuracy.Balanced;
+        accuracy: Location.Accuracy.Balanced,
+        timeInterval: 1000,
+        distanceInterval: 1
     });
+    console.log(await TaskManager.getTaskOptionsAsync(LOCATION_TASK_NAME));
 };
 
 // This task needs to be called in global scope, not in a REACT component
-TaskManager.defineTask(LOCATION_TASK_NAME, ({data, error}) => {
+TaskManager.defineTask<{ locations: Location.LocationObject[] }>(LOCATION_TASK_NAME, async ({data, error}) => {
     if (error) {
+        console.log(error);
         return;
     }
-    if (data) {
+    if(data){
         const { locations } = data;
         // DO something with locations captured in background
-    }
+        console.log('Received new locations', locations);
+        const previousLocation = await Location.getLastKnownPositionAsync();
+        if(locations[0] != previousLocation){
+            console.log("You have moved!");
+        }
+    };
 });
+
+export default function getLocationPermissions(){
+    requestPermissions();
+}
+
+export function stopLocationPermissions(){
+    Location.stopLocationUpdatesAsync(LOCATION_TASK_NAME);
+    console.log("Stopping location updates");
+}

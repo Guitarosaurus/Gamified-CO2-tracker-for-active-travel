@@ -24,7 +24,8 @@
         "googleMaps": {
           "apiKey": "AIzaSyD8aSCn0_uIdqmPloPhr4ZqJK6HD1vW3Bo"
         }
-      }
+      },
+      "permissions": ["android.permission.RECEIVE_BOOT_COMPLETED"]
     },
     "web": {
       "output": "static",
@@ -52,7 +53,9 @@
         "expo-location",
         {
           "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to access your location.",
-          "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to access your location."
+          "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to access your location.",
+          "requestLocationPermission": true,
+          "isAndroidBackgroundLocationEnabled": true
         }
       ],
       "@react-native-vector-icons/ionicons"
