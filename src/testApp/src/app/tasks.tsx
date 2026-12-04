@@ -7,21 +7,33 @@ import * as TaskManager from 'expo-task-manager';
 const LOCATION_TASK_NAME = 'background-location-task';
 
 // need to request permissions up here?
-const requestPermissions = async() => {
+export const requestPermissions = async() => {
     const { status } = await Location.requestForegroundPermissionsAsync();
     if (status !== 'granted'){
-        return;
+        console.log("Foreground permissions not granted");
+        return false;
     }
     const { status: backgroundStatus } = await Location.requestBackgroundPermissionsAsync();
     if (backgroundStatus !== 'granted'){
-        return;
+        console.log("Background permissions not granted");
+        return false;
     }
-    await Location.startLocationUpdatesAsync(LOCATION_TASK_NAME, {
+    console.log(backgroundStatus, "- Background location permission status");
+    const started = await Location.startLocationUpdatesAsync(LOCATION_TASK_NAME, {
         accuracy: Location.Accuracy.Balanced,
         timeInterval: 1000,
-        distanceInterval: 1
+        distanceInterval: 1,
+        foregroundService: {
+            notificationTitle: "Route tracking active",
+            notificationBody: "Locations is being recorded by my app in the background",
+            notificationColor: "#0000FF"
+        }
     });
+    console.log("Location updates registered:", started);
     console.log(await TaskManager.getTaskOptionsAsync(LOCATION_TASK_NAME));
+
+    const running = await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK_NAME);
+    console.log('Location task running: ', running);
 };
 
 // This task needs to be called in global scope, not in a REACT component
@@ -31,6 +43,7 @@ TaskManager.defineTask<{ locations: Location.LocationObject[] }>(LOCATION_TASK_N
         return;
     }
     if(data){
+        // This logs very frequently
         const { locations } = data;
         // DO something with locations captured in background
         console.log('Received new locations', locations);

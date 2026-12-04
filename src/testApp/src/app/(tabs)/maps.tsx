@@ -1,15 +1,14 @@
-import { GoogleMaps } from 'expo-maps';
-import { Platform, StyleSheet, Text } from "react-native";
-import { useEffect, useState } from 'react';
+import { useImage } from 'expo-image';
 import * as Location from 'expo-location';
-import Ionicons from '@react-native-vector-icons/ionicons/static';
-import { Image, ImageRef, useImage } from 'expo-image';
+import { GoogleMaps } from 'expo-maps';
+import { useEffect, useState } from 'react';
+import { Platform, StyleSheet, Text } from "react-native";
 
 export default function MapScreen(){
   
   const [location, setLocation] = useState<Location.LocationObject | null>(null);
   const [errMsg, setErrMsg] = useState<string | null>(null);
-  const icon = useImage(require('../../../assets/images/ellipse.svg'), {maxWidth: 48, maxHeight: 48});
+  const icon = useImage(require('../../../assets/images/ellipse.svg'), {maxWidth: 48, maxHeight: 48, tintColor: "blue"});
 
   useEffect(() => {
     async function getCurrentLocation() {
@@ -19,7 +18,7 @@ export default function MapScreen(){
         if (status !== 'granted'){  // !== checks both type and value instead of just value
           console.log('Permission to access location was denied');
           return <Text>{"ForegroundPermissionsFailed.."}</Text>;
-        } // call enableNetworkProviderAsync()?
+        }
       } else {
         console.error("Location services not enabled");
         console.log('Location services are not enabled');
