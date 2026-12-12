@@ -2,9 +2,14 @@ import Ionicons from "@react-native-vector-icons/ionicons/static";
 import { Tabs } from 'expo-router';
 import { PlatformPressable } from "expo-router/build/react-navigation";
 import { StyleSheet } from "react-native";
+import AppTabs from "../components/app-tabs";
 
 export default function TabLayout(){
+
+    return (<AppTabs />)
     //const router = useRouter();
+
+    // This will evetually be quiried, for now starting implementation.
     const isAuth = true;
 
     return (
@@ -52,15 +57,29 @@ export default function TabLayout(){
                         <Ionicons name={focused ? 'map': 'map-outline'} color={color} size={24} />
                     ),
                 }} />
-                
                 <Tabs.Screen name="[profile]" options={{
                     title: "Profile",
-                    tabBarButton: PlatformPressable,
                     tabBarIcon: ({ color, focused }) => (
                         <Ionicons name={focused ? 'person': 'person-outline'} color={color} size={24} />
                     ),
+                    href: !isAuth ? null : {
+                        pathname: "/[profile]",
+                        params: {
+                            profile: "test",
+                        },
+                    }
+                }}/>
+                <Tabs.Screen name="login" options={{
+                    title: "Login",
+                    tabBarIcon: ({color, focused}) => (
+                        <Ionicons name={focused ? 'person': 'person-outline'} color={color} size={24} />
+                    ),
+                    href: isAuth ? null : "/login",
                 }}
                 />
+                <Tabs.Screen name="signup" options={{
+                    href: null
+                }} />
             </Tabs>
         </>
     );
