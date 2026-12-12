@@ -5,6 +5,7 @@ import { StyleSheet } from "react-native";
 
 export default function TabLayout(){
     //const router = useRouter();
+    const isAuth = true;
 
     return (
         <>
@@ -51,6 +52,7 @@ export default function TabLayout(){
                         <Ionicons name={focused ? 'map': 'map-outline'} color={color} size={24} />
                     ),
                 }} />
+                
                 <Tabs.Screen name="[profile]" options={{
                     title: "Profile",
                     tabBarButton: PlatformPressable,

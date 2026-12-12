@@ -22,7 +22,6 @@
       "package": "com.guitarosaur.testApp",
       "config": {
         "googleMaps": {
-          "apiKey": "AIzaSyD8aSCn0_uIdqmPloPhr4ZqJK6HD1vW3Bo"
         }
       },
       "permissions": ["android.permission.RECEIVE_BOOT_COMPLETED"]
