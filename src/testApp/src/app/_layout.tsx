@@ -1,11 +1,14 @@
-import { Stack, router } from "expo-router";
+import { Stack } from "expo-router";
 
 // Import the taskManager
-import getLocationPermissions, { stopLocationPermissions } from "./tasks";
+import { useEffect } from "react";
+import getLocationPermissions from "./tasks";
 
 export default function RootLayout() {
   // Stop this being called multiple times
-  getLocationPermissions();
+  useEffect(() => {
+    getLocationPermissions();
+  }, []);
 
   return (<Stack>
     <Stack.Screen name="(tabs)" options={{ headerShown: false}} />
