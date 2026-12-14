@@ -58,7 +58,9 @@ export default function AppTabs(){
                     tabBarIcon: ({ color, focused }) => (
                         <Ionicons name={focused ? 'person': 'person-outline'} color={color} size={24} />
                     ),
-                    href: !isAuth ? null : {
+                    href: !isAuth ? {
+                        pathname: "/login",
+                    } : {
                         pathname: "/[profile]",
                         params: {
                             profile: "test",
