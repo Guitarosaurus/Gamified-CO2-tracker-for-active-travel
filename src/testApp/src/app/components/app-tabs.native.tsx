@@ -6,7 +6,7 @@ export default function AppTabs(){
     //const router = useRouter();
 
     // This will evetually be quiried, for now starting implementation.
-    const isAuth = true;
+    const isAuth = false;
 
     return (
         <>
