@@ -1,19 +1,50 @@
 import { useLocalSearchParams } from "expo-router"
-import { StyleSheet, Text, View } from "react-native"
+import { StyleSheet, Text, View, Button } from "react-native"
 import Fields from "../components/userFields";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 export default function profile(){
-    const local = useLocalSearchParams();
+    const local = useLocalSearchParams(); // This will be equal to the username, as we will use that in navigating
+    // It'll be /username
+    const [users, setUsers] = useState<string[]>([""]);
+    const [username, setUsername] = useState<string>("");
+    const [email, setEmail] = useState<string>("");
+
+    useEffect(() => {
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+            const user = session?.user;
+
+            if (!user) {
+                setUsername("");
+                setEmail("");
+                return;
+            }
+
+            const name = user.user_metadata.name;
+            setUsername(name ?? "No username");
+            setEmail(user.email ?? "");
+        });
+
+        return () => subscription.unsubscribe();
+    }, []);
+
+    const handleSignOut = async () => {
+        setUsername("");
+        setEmail("");
+        await supabase.auth.signOut();
+    }
+
+    console.log("User details", username, email);
 
     return (
         <>
-            <Fields params={<Text style={styles.text}>{"Name: " + local.name}</Text>}></Fields>
-            <Fields params={<Text>{"Username: " + local.username}</Text>}></Fields>
-            <Fields params={<Text>{"Email: " + local.email}</Text>}></Fields>
+            <Fields params={<Text style={styles.text}>{"Name: " + users}</Text>}></Fields>
+            <Fields params={<Text>{"Username: " + username}</Text>}></Fields>
+            <Fields params={<Text>{"Email: " + email}</Text>}></Fields>
+            <Fields params={<Button onPress={handleSignOut} title="Sign Out"/>}/>
         </>
     );
-    
-    <Text>{"This is where the profile will be. This is currently the profile for" + local.name}</Text>
 }
 
 const styles = StyleSheet.create({

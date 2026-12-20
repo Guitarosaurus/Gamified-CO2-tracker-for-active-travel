@@ -2,6 +2,7 @@ import { Text, View, Button, TextInput, Alert } from "react-native"
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { supabase } from "@/lib/supabase";
 
 export default function loginScreen() {
     const [email, setEmail] = useState("");
@@ -11,16 +12,25 @@ export default function loginScreen() {
     const router = useRouter();
 
     const handleLogin = async () => {
-        const signUpResponse = await authClient.signUp.email({
-            email, password, name
+        const signUpResponse = await supabase.auth.signUp({
+            email, password, 
+            options: {
+                data: { name: name },
+                emailRedirectTo: '@/app/(tabs)/index',
+            }
         });
         if (signUpResponse.error){
             Alert.alert("Error", signUpResponse.error.message);
             return;
         }
-        // This is invalid, needs to reference users unique username. Also need
-        // Consulation on which page we expect to navigate to
-        router.replace("/[profile]");
+        if(!signUpResponse.data.session) { "Success" }
+        // Do we expect to navigate to profile?
+        // Replace this with rerouting to homepage when we have profile finishged
+        router.replace({
+            pathname: "/[profile]", 
+            params: {
+                profile: name
+        }});
     };
 
     return (
@@ -31,6 +41,7 @@ export default function loginScreen() {
             onChangeText={text => setEmail(text)}/>
         <Text>Password:</Text>
         <TextInput 
+            secureTextEntry = {true}
             placeholder="Enter password here"
             value={password}
             onChangeText={text => setPassword(text)}/>
